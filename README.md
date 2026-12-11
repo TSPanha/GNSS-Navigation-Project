@@ -110,46 +110,46 @@ This coordinate is used as the **nominal reference** for ENU error plots, bias, 
 
 ### 3.1 What a pseudorange represents
 
-A GNSS pseudorange is similar to a geometric receiver–satellite distance, but it also contains clock and atmospheric errors. A simplified observation equation for satellite \(i\) is
+A GNSS pseudorange is similar to a geometric receiver–satellite distance, but it also contains clock and atmospheric errors. A simplified observation equation for satellite $i$ is
 
-\[
+$$
 P_i = \rho_i + c\,\delta t_r - c\,\delta t^i + I_i + T_i + \varepsilon_i,
-\]
+$$
 
 where:
 
-- \(P_i\) is the measured pseudorange in metres;
-- \(\rho_i\) is the true geometric distance in metres;
-- \(c\) is the speed of light;
-- \(\delta t_r\) is the receiver clock offset;
-- \(\delta t^i\) is the satellite clock correction;
-- \(I_i\) is ionospheric delay;
-- \(T_i\) is tropospheric delay;
-- \(\varepsilon_i\) contains measurement noise, multipath, and unmodelled errors.
+- $P_i$ is the measured pseudorange in metres;
+- $\rho_i$ is the true geometric distance in metres;
+- $c$ is the speed of light;
+- $\delta t_r$ is the receiver clock offset;
+- $\delta t^i$ is the satellite clock correction;
+- $I_i$ is ionospheric delay;
+- $T_i$ is tropospheric delay;
+- $\varepsilon_i$ contains measurement noise, multipath, and unmodelled errors.
 
 The geometric range is
 
-\[
+$$
 \rho_i = \sqrt{(X^i-X_r)^2+(Y^i-Y_r)^2+(Z^i-Z_r)^2}.
-\]
+$$
 
 For one GNSS constellation, the four main unknowns are
 
-\[
+$$
 \mathbf{x} = [X_r, Y_r, Z_r, b_r]^T,
-\]
+$$
 
-where \(b_r=c\delta t_r\) is the receiver clock bias expressed in metres. The clock must be estimated because even a small timing error corresponds to a large distance: \(1\,\mu\text{s}\) is approximately 300 m.
+where $b_r=c\delta t_r$ is the receiver clock bias expressed in metres. The clock must be estimated because even a small timing error corresponds to a large distance: $1\,\mu\text{s}$ is approximately 300 m.
 
 ### 3.2 Why multi-GNSS needs additional clock states
 
 Different constellations can have different system-time offsets and receiver hardware biases. The multi-GNSS solver therefore estimates a separate clock/inter-system-bias state for every constellation actually used at an epoch:
 
-\[
+$$
 \mathbf{x} = [X_r,Y_r,Z_r,b_G,b_R,b_E,b_C,b_J]^T.
-\]
+$$
 
-If a constellation is absent at an epoch, its state is omitted for that solution. This avoids an unobservable column in the least-squares matrix. With \(S\) active constellations there are \(3+S\) unknowns; this implementation requires at least \(4+S\) accepted satellites so that the epoch has at least one redundant observation.
+If a constellation is absent at an epoch, its state is omitted for that solution. This avoids an unobservable column in the least-squares matrix. With $S$ active constellations there are $3+S$ unknowns; this implementation requires at least $4+S$ accepted satellites so that the epoch has at least one redundant observation.
 
 These states should not all be interpreted as pure physical receiver clock offsets. Non-GPS states also absorb inter-system time and code-bias differences.
 
@@ -197,25 +197,25 @@ RINEX observation and navigation files
 
 The pseudorange first estimates the signal travel time:
 
-\[
+$$
 \tau_i \approx \frac{P_i}{c}.
-\]
+$$
 
 The transmission time is initialized from the observation epoch tag, not from the receiver-clock-corrected reception time:
 
-\[
+$$
 t^{i,(0)}_{tx}=t_{epoch}-\frac{P_i}{c},
 \qquad
 t^{i,(m+1)}_{tx}=t_{epoch}-\frac{P_i}{c}-\delta t^i(t^{i,(m)}_{tx}).
-\]
+$$
 
 The satellite clock correction is evaluated at transmission time and iterated twice. Separately, the estimated receiver clock refines the reception time used for the geometric travel time and Sagnac rotation:
 
-\[
+$$
 t_{rx}=t_{epoch}-\frac{b_G}{c},
 \qquad
 \tau_{geo}=t_{rx}-t^i_{tx}.
-\]
+$$
 
 Keeping these two time calculations separate is essential: subtracting the receiver clock bias when calculating transmission time would incorrectly move the satellite along its orbit. The correction is necessary because the satellite moves while its signal travels to the receiver.
 
@@ -223,18 +223,18 @@ Keeping these two time calculations separate is essential: subtracting the recei
 
 These systems use Keplerian broadcast ephemerides with harmonic corrections. For each satellite, the implementation:
 
-1. Computes semi-major axis \(A=(\sqrt{A})^2\).
-2. Computes corrected mean motion \(n=\sqrt{\mu/A^3}+\Delta n\).
-3. Computes elapsed time from the ephemeris reference epoch \(t_k=t-t_{oe}\), with week crossover handling.
-4. Computes mean anomaly \(M=M_0+nt_k\).
-5. Solves Kepler's equation iteratively for eccentric anomaly \(E\):
+1. Computes semi-major axis $A=(\sqrt{A})^2$.
+2. Computes corrected mean motion $n=\sqrt{\mu/A^3}+\Delta n$.
+3. Computes elapsed time from the ephemeris reference epoch $t_k=t-t_{oe}$, with week crossover handling.
+4. Computes mean anomaly $M=M_0+nt_k$.
+5. Solves Kepler's equation iteratively for eccentric anomaly $E$:
 
-\[
+$$
 M=E-e\sin E.
-\]
+$$
 
 6. Computes true anomaly and the argument of latitude.
-7. Applies the \(C_{uc},C_{us},C_{rc},C_{rs},C_{ic},C_{is}\) harmonic corrections.
+7. Applies the $C_{uc},C_{us},C_{rc},C_{rs},C_{ic},C_{is}$ harmonic corrections.
 8. Computes the corrected orbital radius, inclination, and ascending node.
 9. Rotates the orbital-plane position into ECEF coordinates.
 
@@ -247,7 +247,7 @@ GLONASS navigation messages contain position, velocity, and acceleration rather 
 The force model includes:
 
 - Central Earth gravity.
-- The \(J_2\) oblateness term.
+- The $J_2$ oblateness term.
 - Earth-rotation terms in the GLONASS coordinate model.
 - Broadcast acceleration components.
 
@@ -257,16 +257,16 @@ The closest healthy GLONASS record within one hour is used. Small PZ-90/ITRF fra
 
 For Keplerian systems, the broadcast polynomial is evaluated as
 
-\[
+$$
 \delta t^i = a_{f0}+a_{f1}(t-t_{oc})+a_{f2}(t-t_{oc})^2+\Delta t_{rel}.
-\]
+$$
 
 The relativistic term is
 
-\[
+$$
 \Delta t_{rel} = F e \sqrt{A}\sin E,
 \qquad F=-4.442807633\times10^{-10}\ \text{s}/\sqrt{\text{m}}.
-\]
+$$
 
 Group-delay terms are applied for the selected single-frequency codes:
 
@@ -300,50 +300,50 @@ Residual ionospheric delay remains an error source, especially for a single-freq
 
 ### 5.1 Linearized observation equation
 
-Let the unit vector from the receiver to satellite \(i\) be
+Let the unit vector from the receiver to satellite $i$ be
 
-\[
+$$
 \mathbf{e}_i = \frac{\mathbf{r}^i-\mathbf{r}_r}{\rho_i}.
-\]
+$$
 
 After applying the satellite clock and tropospheric terms, the measured-minus-predicted pseudorange is approximated by
 
-\[
+$$
 v_i = -\mathbf{e}_i^T\Delta\mathbf{r}_r + \Delta b_s + \text{remaining error},
-\]
+$$
 
-where \(b_s\) is the clock state for the constellation of satellite \(i\).
+where $b_s$ is the clock state for the constellation of satellite $i$.
 
 Each satellite therefore contributes one row to the design matrix:
 
-\[
+$$
 \mathbf{H}_i =
 \begin{bmatrix}
 -e_{x,i} & -e_{y,i} & -e_{z,i} & \text{clock-column entries}
 \end{bmatrix}.
-\]
+$$
 
 ### 5.2 Elevation weighting
 
 A 10° elevation cutoff is applied. Remaining measurements are weighted by
 
-\[
+$$
 w_i = \sin^2(\text{elevation}_i).
-\]
+$$
 
 This gives lower-elevation observations less influence because they are generally more affected by atmospheric delay, multipath, and obstruction.
 
 The iterative update is
 
-\[
+$$
 \Delta\mathbf{x}=
 (\mathbf{H}^T\mathbf{W}\mathbf{H})^{-1}
 \mathbf{H}^T\mathbf{W}\mathbf{v},
 \qquad
 \mathbf{x}\leftarrow\mathbf{x}+\Delta\mathbf{x}.
-\]
+$$
 
-The solver starts at the RINEX nominal coordinate independently at every epoch. It does not force temporal smoothness or use the previous epoch as a position constraint. At most ten iterations are allowed, with convergence thresholds of \(10^{-4}\) m for position and \(10^{-3}\) m for the clock-state increments.
+The solver starts at the RINEX nominal coordinate independently at every epoch. It does not force temporal smoothness or use the previous epoch as a position constraint. At most ten iterations are allowed, with convergence thresholds of $10^{-4}$ m for position and $10^{-3}$ m for the clock-state increments.
 
 ---
 
@@ -353,9 +353,9 @@ The solver starts at the RINEX nominal coordinate independently at every epoch. 
 
 After convergence, the residual is the measured pseudorange minus the reconstructed pseudorange:
 
-\[
+$$
 r_i=P_i-\widehat{P}_i.
-\]
+$$
 
 Small residuals do not prove that a position is absolutely accurate, but very large or inconsistent residuals are a warning that a measurement or model may be faulty. Reported residual RMS values are **unweighted** post-fit RMS values; elevation weights are used for position estimation but are not allowed to hide a large residual in the quality statistic.
 
@@ -363,16 +363,16 @@ Small residuals do not prove that a position is absolutely accurate, but very la
 
 The implementation first estimates a robust residual scale:
 
-\[
+$$
 \widehat{\sigma}_r = 1.4826\,\operatorname{median}
 \left|r_i-\operatorname{median}(r)\right|.
-\]
+$$
 
 Screening is triggered when the largest absolute residual exceeds
 
-\[
+$$
 r_{limit}=\min\left(30,\ \max\left(15,\ 3\widehat{\sigma}_r\right)\right)\ \text{m}.
-\]
+$$
 
 When triggered, the solver tests exclusion of each of the **three satellites with the largest absolute residuals**, one at a time. It retains the exclusion that produces the greatest post-fit RMS reduction, provided:
 
@@ -410,9 +410,9 @@ ECEF differences from the nominal reference are rotated into a local East–Nort
 
 For each ENU component, the sample standard deviation is calculated around the solution's own mean. For East, for example,
 
-\[
+$$
 \sigma_E=\sqrt{\frac{1}{N-1}\sum_{k=1}^{N}(E_k-\overline{E})^2}.
-\]
+$$
 
 A small standard deviation means high repeatability. It does **not** prove that the mean is close to the true antenna coordinate.
 
@@ -420,21 +420,21 @@ A small standard deviation means high repeatability. It does **not** prove that 
 
 The mean ENU error is reported as bias. Component RMSE is
 
-\[
+$$
 \operatorname{RMSE}_E=\sqrt{\frac{1}{N}\sum_{k=1}^{N}E_k^2}.
-\]
+$$
 
 RMSE includes both scatter and mean offset. North and Up are treated similarly.
 
 The report also gives:
 
-\[
+$$
 \operatorname{Horizontal\ RMS}=\sqrt{\operatorname{mean}(E^2+N^2)},
-\]
+$$
 
-\[
+$$
 \operatorname{3D\ RMS}=\sqrt{\operatorname{mean}(E^2+N^2+U^2)},
-\]
+$$
 
 and empirical 95th-percentile horizontal and 3D errors. The percentiles are calculated from the samples rather than assuming a Gaussian distribution.
 
@@ -442,9 +442,9 @@ and empirical 95th-percentile horizontal and 3D errors. The percentiles are calc
 
 DOP values are dimensionless indicators derived from the satellite geometry matrix. Conventional unweighted DOP is calculated from
 
-\[
+$$
 \mathbf{Q}=(\mathbf{H}^T\mathbf{H})^{-1}.
-\]
+$$
 
 After rotating the position part into ENU:
 
