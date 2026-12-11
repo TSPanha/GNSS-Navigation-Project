@@ -1,0 +1,9 @@
+{
+  "process_id": "relay-1",
+  "name": "Stream 1",
+  "args": [
+    "-in", "serial://ttyACM0:115200",
+    "-out", "file:///workspace/rtlog/%Y/%n/rovr_%n%H.ubx::T",
+    "-out", "tcpsvr://:9001"
+  ]
+}

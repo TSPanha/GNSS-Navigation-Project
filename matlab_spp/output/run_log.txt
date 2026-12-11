@@ -1,0 +1,66 @@
+MATLAB SPP analysis, version 26.1.0.3346908 (R2026a) Update 5
+Observation file: \\wsl.localhost\Ubuntu-24.04\GNSSSYSUdata\official\rinex\2026\342\office-data-from-gnss-rovr_342a.obs
+Navigation file: \\wsl.localhost\Ubuntu-24.04\GNSSSYSUdata\official\rinex\2026\342\office-data-from-gnss-rovr_342a.nav
+  Read 2000 observation epochs...
+  Read 4000 observation epochs...
+  Read 6000 observation epochs...
+  Read 8000 observation epochs...
+  Read 10000 observation epochs...
+  Read 12000 observation epochs...
+Observation file: 13402 epochs, 3.726 hours, 5 selected pseudorange types.
+Navigation G: 27 records for 16 satellites.
+Navigation R: 58 records for 12 satellites.
+Navigation E: 107 records for 11 satellites.
+Navigation J: 4 records for 1 satellites.
+Navigation C: 50 records for 16 satellites.
+Nominal reference: 23.1038854412 deg N, 113.2946467523 deg E, 37.3453 m ellipsoidal height
+ECEF: -2321205.2521 5391164.7615 2487320.0960 m
+Processing choices: 10-degree elevation cutoff; sin(elevation)^2 weights; Saastamoinen troposphere; no ionospheric correction because the navigation header contains no coefficients.
+
+Processing GPS-only SPP (13402 epochs)...
+  gps: 1000/13402 epochs.
+  gps: 2000/13402 epochs.
+  gps: 3000/13402 epochs.
+  gps: 4000/13402 epochs.
+  gps: 5000/13402 epochs.
+  gps: 6000/13402 epochs.
+  gps: 7000/13402 epochs.
+  gps: 8000/13402 epochs.
+  gps: 9000/13402 epochs.
+  gps: 10000/13402 epochs.
+  gps: 11000/13402 epochs.
+  gps: 12000/13402 epochs.
+  gps: 13000/13402 epochs.
+GPS-only SPP converged epochs: base 13099, screened 13099.
+
+Processing Multi-GNSS SPP (13402 epochs)...
+  multi: 1000/13402 epochs.
+  multi: 2000/13402 epochs.
+  multi: 3000/13402 epochs.
+  multi: 4000/13402 epochs.
+  multi: 5000/13402 epochs.
+  multi: 6000/13402 epochs.
+  multi: 7000/13402 epochs.
+  multi: 8000/13402 epochs.
+  multi: 9000/13402 epochs.
+  multi: 10000/13402 epochs.
+  multi: 11000/13402 epochs.
+  multi: 12000/13402 epochs.
+  multi: 13000/13402 epochs.
+Multi-GNSS SPP converged epochs: base 13402, screened 13402.
+gps    WLS unscreened    valid=13099/13402 std ENU=[ 27.477  51.682  93.489] m, bias ENU=[ -1.889  54.980  54.519] m, H-RMS= 80.325 m, PDOP= 2.82
+gps    WLS + screening   valid=13099/13402 std ENU=[ 21.585  45.893  90.303] m, bias ENU=[ -1.877  42.193  23.457] m, H-RMS= 65.997 m, PDOP= 3.16
+multi  WLS unscreened    valid=13402/13402 std ENU=[ 16.626  21.370  45.438] m, bias ENU=[  6.218  52.525  75.058] m, H-RMS= 59.418 m, PDOP= 1.28
+multi  WLS + screening   valid=13402/13402 std ENU=[  8.383  17.098  25.380] m, bias ENU=[  1.554  24.532  17.585] m, H-RMS= 31.094 m, PDOP= 1.58
+Paired screened comparison on 13099 common epochs: horizontal RMS 65.997 -> 31.196 m.
+
+Analysis complete. Tables, figures, log, and MAT results saved in:
+E:\Master Degree\Term 1\Satelilite Navigation and Positioning Technology\ProjectGNSS\matlab_spp\output
+     Mode          Solution         ValidEpochs    TotalEpochs    ValidPercent    StdEast_m    StdNorth_m    StdUp_m    BiasEast_m    BiasNorth_m    BiasUp_m    RmseEast_m    RmseNorth_m    RmseUp_m    HorizontalRMS_m    Horizontal95_m    ThreeDRMS_m    ThreeD95_m    MedianPDOP    MedianHDOP    MedianVDOP    MedianResidualRMS_m    MeanRejectedSatellites    PDOPHorizontalCorrelation
+    _______    _________________    ___________    ___________    ____________    _________    __________    _______    __________    ___________    ________    __________    ___________    ________    _______________    ______________    ___________    __________    __________    __________    __________    ___________________    ______________________    _________________________
+
+    "gps"      "WLS unscreened"        13099          13402          97.739        27.477        51.682      93.489      -1.8886         54.98        54.519       27.541        75.456        108.22         80.325             163.04          134.77         296.54         2.819        1.4962        2.2088            13.371                        0                    0.059575         
+    "gps"      "WLS + screening"       13099          13402          97.739        21.585        45.893      90.303       -1.877        42.193        23.457       21.665         62.34        93.297         65.997             126.76          114.28         257.64        3.1608        1.7118         2.694            4.2273                  0.53271                     0.25506         
+    "multi"    "WLS unscreened"        13402          13402             100        16.626         21.37      45.438       6.2178        52.525        75.058        17.75        56.705        87.739         59.418             98.735          105.97         186.75        1.2757       0.70433         1.065            33.322                        0                    -0.17668         
+    "multi"    "WLS + screening"       13402          13402             100        8.3834        17.098       25.38       1.5541        24.532        17.585       8.5259        29.902        30.876         31.094             57.447          43.819         83.214        1.5834       0.87919        1.3239            5.4748                   2.6623                    -0.44962         
+
